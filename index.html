@@ -548,8 +548,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 <div class="pf-header-avatar-face" id="pf-header-avatar-face">🌙</div>
 </div>
 <div class="pf-header-text">
-<div class="pf-header-name" id="pf-header-name">Amig@</div>
-<div class="pf-header-msg">Bienvenid@ de vuelta. Cuidemos tu mente hoy.</div>
+<div class="pf-header-name" id="pf-header-name">Amigo/a</div>
+<div class="pf-header-msg">Qué bueno verte de nuevo. Cuidemos tu mente hoy.</div>
 </div>
 <div class="pf-header-streak">
 <div class="pf-header-streak-num">🔥 <span id="pf-header-streak-num">0</span></div>
@@ -586,10 +586,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 </div>
 <div class="pf-emotion-row" id="pf-emotion-row">
 <button class="pf-emotion-btn" data-e="happy" onclick="selectPfEmotion(this,'Feliz')"><div class="pf-emotion-circle">😊</div><span class="pf-emotion-label">Feliz</span></button>
-<button class="pf-emotion-btn" data-e="calm" onclick="selectPfEmotion(this,'Tranquil@')"><div class="pf-emotion-circle">😌</div><span class="pf-emotion-label">Tranquil@</span></button>
+<button class="pf-emotion-btn" data-e="calm" onclick="selectPfEmotion(this,'En calma')"><div class="pf-emotion-circle">😌</div><span class="pf-emotion-label">En calma</span></button>
 <button class="pf-emotion-btn" data-e="neutral" onclick="selectPfEmotion(this,'Neutral')"><div class="pf-emotion-circle">😐</div><span class="pf-emotion-label">Neutral</span></button>
 <button class="pf-emotion-btn" data-e="sad" onclick="selectPfEmotion(this,'Triste')"><div class="pf-emotion-circle">😔</div><span class="pf-emotion-label">Triste</span></button>
-<button class="pf-emotion-btn" data-e="anxious" onclick="selectPfEmotion(this,'Ansios@')"><div class="pf-emotion-circle">😰</div><span class="pf-emotion-label">Ansios@</span></button>
+<button class="pf-emotion-btn" data-e="anxious" onclick="selectPfEmotion(this,'Con ansiedad')"><div class="pf-emotion-circle">😰</div><span class="pf-emotion-label">Con ansiedad</span></button>
 </div>
 <div class="pf-emotion-feedback" id="pf-emotion-feedback"></div>
 </div>
@@ -735,7 +735,7 @@ let obAvatar = '🌙';
 function selectObAvatar(el){document.querySelectorAll('.ob-avatar').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');obAvatar=el.dataset.av;}
 
 function finishOnboarding(){
-const name = document.getElementById('ob-name').value.trim() || 'Amig@';
+const name = document.getElementById('ob-name').value.trim() || 'Amigo/a';
 profile = { name, avatar: obAvatar };
 localStorage.setItem('serena_profile', JSON.stringify(profile));
 document.getElementById('onboarding').classList.remove('show');
@@ -747,19 +747,19 @@ initApp();
 function applyProfile(){
 const p = profile;
 document.getElementById('profile-avatar').textContent = p.avatar || '🌙';
-document.getElementById('profile-name').textContent = p.name || 'Amig@';
+document.getElementById('profile-name').textContent = p.name || 'Amigo/a';
 document.getElementById('settings-name').value = p.name || '';
 document.querySelectorAll('.pf-avatar-opt').forEach(el=>{
 el.classList.toggle('selected', el.dataset.av === (p.avatar||'🌙'));
 });
 const face=document.getElementById('pf-header-avatar-face'); if(face) face.textContent = p.avatar || '🌙';
-const hn=document.getElementById('pf-header-name'); if(hn) hn.textContent = p.name || 'Amig@';
+const hn=document.getElementById('pf-header-name'); if(hn) hn.textContent = p.name || 'Amigo/a';
 }
 
 function selectSettingsAvatar(el){document.querySelectorAll('.pf-avatar-opt').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');}
 
 function saveProfile(){
-const name = document.getElementById('settings-name').value.trim() || 'Amig@';
+const name = document.getElementById('settings-name').value.trim() || 'Amigo/a';
 const avatar = document.querySelector('.pf-avatar-opt.selected')?.dataset.av || '🌙';
 profile = { name, avatar };
 localStorage.setItem('serena_profile', JSON.stringify(profile));
@@ -945,7 +945,7 @@ days:[
 {d:3,w:1,t:'El cuerpo también duele',f:'Duelo físico',b:'El duelo no solo vive en la mente — cansancio profundo, opresión en el pecho, dificultad para dormir o comer, son parte normal del proceso. Hoy trata a tu cuerpo con la misma paciencia que le pedirías a otros que tengan contigo.'},
 {d:4,w:1,t:'Permitir las lágrimas (y también los días sin ellas)',f:'Sentir sin miedo',b:'Llorar no te hace débil, y no llorar no significa que no te importa. Cada persona procesa distinto. Hoy, si las lágrimas llegan, déjalas pasar; si no llegan, eso también está bien.'},
 {d:5,w:1,t:'La culpa que a veces aparece',f:'Soltar el "debí haber"',b:'"Debí llamar más", "pude haber hecho algo distinto" — la culpa es una visitante frecuente en el duelo, aunque casi nunca sea justa contigo. Hoy, si aparece un "debí haber", intenta responderte con la misma compasión que le darías a alguien más.'},
-{d:6,w:1,t:'Hablar de quien se fue',f:'Mantener el vínculo',b:'Hablar de la persona que perdiste no te aleja del duelo — a menudo te acerca a la aceptación. Hoy, si te sientes list@, cuéntale a Serena algo que recuerdes con cariño de esa persona.'},
+{d:6,w:1,t:'Hablar de quien se fue',f:'Mantener el vínculo',b:'Hablar de la persona que perdiste no te aleja del duelo — a menudo te acerca a la aceptación. Hoy, cuando te sientas preparado/a, cuéntale a Serena algo que recuerdes con cariño de esa persona.'},
 {d:7,w:1,t:'Lo que has sostenido',f:'Cierre semana 1',b:'Esta semana has estado sosteniendo algo muy pesado. Eso, en sí mismo, es una forma de fortaleza que quizás no te has reconocido. Hoy, solo date un momento de descanso, sin exigirte nada más.'},
 {d:8,w:2,t:'Las olas del duelo van y vienen',f:'No es lineal',b:'El duelo no avanza en línea recta — hay días mejores, y de repente una canción, un olor, una fecha, te regresan al dolor intenso. Eso no es un retroceso, es parte natural del proceso. Las olas se hacen más manejables con el tiempo, aunque no desaparezcan del todo.'},
 {d:9,w:2,t:'Rituales pequeños para recordar',f:'Honrar la memoria',b:'Encender una vela, mirar una foto, visitar un lugar especial — los pequeños rituales ayudan a mantener la conexión sin quedarte atrapado/a en el dolor. Hoy, si quieres, elige un pequeño ritual que puedas repetir cuando lo necesites.'},
@@ -985,7 +985,7 @@ days:[
 {d:17,w:3,t:'Reconstruir tu relación de pareja',f:'Cuidar el vínculo',b:'La llegada de un bebé pone a prueba cualquier relación. Si sientes distancia con tu pareja, no es una señal de fracaso — es una etapa que muchas parejas atraviesan y pueden reconstruir con tiempo e intención.'},
 {d:18,w:3,t:'Cuándo buscar apoyo profesional',f:'No estás solo/a',b:'Si sientes tristeza profunda y persistente, desconexión fuerte con tu bebé, o pensamientos que te asustan, buscar ayuda profesional es urgente y valiente, no una señal de debilidad. Serena acompaña, pero no reemplaza ese apoyo cuando se necesita.'},
 {d:19,w:3,t:'Celebra lo que sí estás haciendo bien',f:'Reconocer tus logros',b:'En medio del caos es fácil solo ver lo que falta. Hoy nombra, sin minimizarlo, una cosa que has hecho bien esta semana como padre o madre — por pequeña que parezca.'},
-{d:20,w:3,t:'Volver al mundo',f:'Reencontrar tu vida social',b:'Salir de nuevo, volver al trabajo, ver amigos — puede sentirse extraño después de este cambio. Ve a tu propio ritmo; no hay una fecha "correcta" para sentirte list@ otra vez.'},
+{d:20,w:3,t:'Volver al mundo',f:'Reencontrar tu vida social',b:'Salir de nuevo, volver al trabajo, ver amigos — puede sentirse extraño después de este cambio. Ve a tu propio ritmo; no hay una fecha "correcta" para volver a sentirte bien.'},
 {d:21,w:3,t:'Tu nueva versión',f:'Integración final',b:'No vas a "volver a ser quien eras" — vas a convertirte en una nueva versión de ti, que incluye esto que estás viviendo ahora. Eso no es una pérdida, es una expansión. Sigues teniendo a Serena contigo en el camino que sigue.'}
 ]}
 };
@@ -1172,30 +1172,30 @@ const WOUND_QUESTIONS=[
 {text:'Siento vergüenza con facilidad, incluso por cosas pequeñas.',cat:'humillacion'},
 {text:'Me cuesta confiar plenamente en las personas, incluso sin motivo para dudar.',cat:'traicion'},
 {text:'Necesito sentir que tengo el control de una situación para estar tranquil@.',cat:'traicion'},
-{text:'Soy muy exigente conmigo mism@ y con los demás.',cat:'injusticia'},
+{text:'Soy muy exigente conmigo y con los demás.',cat:'injusticia'},
 {text:'Me cuesta mostrar mis emociones o pedir ayuda.',cat:'injusticia'}
 ];
 const WOUND_INFO={
 rechazo:{label:'Rechazo',icon:'🌙',desc:'Puede que hayas aprendido a protegerte evitando mostrarte por completo, por miedo a no ser suficiente para alguien. Es un patrón común, no una falla — y se transforma reconociendo que tu valor no depende de la aprobación externa.',tip:'Practica una afirmación que te recuerde que mereces ocupar espacio tal como eres.'},
-abandono:{label:'Abandono',icon:'🍃',desc:'Es posible que sientas una alerta constante ante la posibilidad de perder a las personas cercanas, lo que puede generar ansiedad o necesidad de reafirmación. Reconocerlo es el primer paso para sentirte más segur@ incluso en la incertidumbre.',tip:'Un ejercicio de respiración puede ayudarte a volver al presente cuando aparezca esa ansiedad.'},
+abandono:{label:'Abandono',icon:'🍃',desc:'Es posible que sientas una alerta constante ante la posibilidad de perder a las personas cercanas, lo que puede generar ansiedad o necesidad de reafirmación. Reconocerlo es el primer paso para sentirte con más seguridad incluso en la incertidumbre.',tip:'Un ejercicio de respiración puede ayudarte a volver al presente cuando aparezca esa ansiedad.'},
 humillacion:{label:'Humillación',icon:'🌸',desc:'Quizás te cuesta poner límites o mostrar tus propias necesidades, por temor a sentirte expuesto/a o juzgado/a. Aprender a decir "esto también importa" es un acto de cuidado propio, no de egoísmo.',tip:'Practica una frase de límites sencilla la próxima vez que sientas que dices "sí" sin querer.'},
 traicion:{label:'Traición',icon:'🔮',desc:'Puede que necesites certeza y control para sentirte a salvo, lo cual tiene sentido si en el pasado la confianza se vio quebrada. Ir soltando el control de a poco, en espacios seguros, puede ayudarte a confiar de nuevo.',tip:'Nombra a una persona en la que sí confías, y recuerda por qué se siente segura.'},
 injusticia:{label:'Injusticia',icon:'⭐',desc:'Es probable que te exijas mucho y te cueste mostrar vulnerabilidad, como si las emociones "debilitaran" tu criterio. Permitirte imperfección es, en realidad, un signo de fortaleza.',tip:'Hoy, permítete hacer algo "suficientemente bien" en vez de perfecto.'}
 };
 const ATTACHMENT_QUESTIONS=[
-{text:'Me siento cómod@ compartiendo mis emociones con las personas cercanas.',cat:'seguro'},
+{text:'Me resulta fácil compartir mis emociones con las personas cercanas.',cat:'seguro'},
 {text:'Confío en que mis relaciones importantes pueden durar, incluso con desacuerdos.',cat:'seguro'},
 {text:'Necesito señales frecuentes de que le importo a la otra persona.',cat:'ansioso'},
 {text:'Me preocupa bastante que dejen de quererme.',cat:'ansioso'},
 {text:'Pienso mucho en mis relaciones cuando no estoy con la otra persona.',cat:'ansioso'},
-{text:'Prefiero resolver las cosas por mí mism@ antes que depender de alguien.',cat:'evitativo'},
+{text:'Prefiero resolver las cosas por mi cuenta antes que depender de alguien.',cat:'evitativo'},
 {text:'Me incomoda la cercanía emocional excesiva.',cat:'evitativo'},
 {text:'Me cuesta expresar lo que siento, incluso con quienes quiero.',cat:'evitativo'},
 {text:'Quiero estar cerca de las personas, pero al mismo tiempo me da miedo.',cat:'desorganizado'},
 {text:'Mis relaciones cercanas suelen sentirse intensas o inestables.',cat:'desorganizado'}
 ];
 const ATTACHMENT_INFO={
-seguro:{label:'Seguro',icon:'🌿',desc:'Tiendes a sentirte cómod@ tanto con la cercanía como con la independencia en tus relaciones. Confías en los demás y en ti mism@, lo cual es una base muy valiosa — y algo que igual se puede seguir cultivando.',tip:'Sigue nutriendo esa confianza compartiendo cómo te sientes con quienes quieres.'},
+seguro:{label:'Seguro',icon:'🌿',desc:'Tiendes a sentirte a gusto tanto con la cercanía como con la independencia en tus relaciones. Confías en los demás y en ti, lo cual es una base muy valiosa — y algo que igual se puede seguir cultivando.',tip:'Sigue nutriendo esa confianza compartiendo cómo te sientes con quienes quieres.'},
 ansioso:{label:'Ansioso',icon:'🌊',desc:'Es posible que necesites reafirmación frecuente y te preocupe la disponibilidad emocional de las personas importantes para ti. Esto suele venir de un deseo profundo de conexión, no de un defecto.',tip:'Cuando aparezca la preocupación, prueba nombrarla en voz alta antes de buscar reafirmación externa.'},
 evitativo:{label:'Evitativo',icon:'🗻',desc:'Puede que valores mucho tu independencia y te resulte difícil depender emocionalmente de otras personas. Está bien necesitar espacio — y también vale la pena practicar dejar ver un poco más de ti.',tip:'Intenta compartir un sentimiento pequeño hoy con alguien de confianza, sin resolverlo, solo compartirlo.'},
 desorganizado:{label:'Desorganizado',icon:'🌗',desc:'Quizás sientes el deseo de cercanía y al mismo tiempo temor a ella, lo que puede hacer que tus relaciones se sientan intensas. Con tiempo y apoyo, es posible encontrar más estabilidad en los vínculos.',tip:'Un ejercicio de grounding puede ayudarte a calmar esa sensación de intensidad cuando aparezca.'}
@@ -1293,7 +1293,7 @@ function setThinking(){const orb=document.getElementById('orb');orb.style.backgr
 setInterval(()=>{const l=document.getElementById('eye-l'),r=document.getElementById('eye-r');if(!l)return;const ry=l.getAttribute('ry');if(parseFloat(ry)<1.6)return;l.setAttribute('ry',0.5);r.setAttribute('ry',0.5);setTimeout(()=>{l.setAttribute('ry',ry);r.setAttribute('ry',ry);},130);},4200);
 setInterval(()=>{const pl=document.getElementById('pupil-l'),pr=document.getElementById('pupil-r');if(!pl)return;const dx=(Math.random()<0.5?-1:1)*1.3;pl.setAttribute('cx',18+dx);pr.setAttribute('cx',34+dx);setTimeout(()=>{pl.setAttribute('cx',18);pr.setAttribute('cx',34);},900);},7000);
 
-const SYSTEM_PROMPT=`Eres Serena, una asistente de apoyo emocional cálida, empática y presente. El nombre del usuario es ${profile.name||'amig@'}.
+const SYSTEM_PROMPT=`Eres Serena, una asistente de apoyo emocional cálida, empática y presente. El nombre del usuario es ${profile.name||'amigo/a'}.
 
 PRINCIPIOS:
 - Escucha primero, aconseja solo si te lo piden
@@ -1500,7 +1500,7 @@ loadNotifSettings();
 scheduleNotifications();
 setTimeout(()=>{
 if(history.length===0){
-const name=profile.name||'amig@';
+const name=profile.name||'amigo/a';
 addMessage(`Hola ${name} 🌙\n\nTu mensaje de hoy:\n\n"${getDailyMessage()}"`, 'bot');
 showChat();
 showSuggestions([{text:'Gracias, lo necesitaba',isEx:false},{text:'Quiero hablar de algo',isEx:false},{text:'Muéstrame un ejercicio',isEx:true}]);
